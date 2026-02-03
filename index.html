@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutu 💗 Will you be my Valentine?</title>
+
+<style>
+:root{
+  --pink1:#ffe6ef;
+  --pink2:#ffc1d9;
+  --pink3:#ff7aa2;
+  --card:#ffffffee;
+  --text:#4a0f2e;
+  --muted:#7a2b4a;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(900px 600px at 20% 20%, #fff0f6, transparent 55%),
+    radial-gradient(900px 600px at 80% 30%, #ffd6e8, transparent 55%),
+    linear-gradient(180deg, #fff 0%, #ffe6ef 100%);
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color:var(--text);
+}
+
+.card{
+  width:min(680px, 92vw);
+  background:var(--card);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:0 30px 80px rgba(255,122,162,.35);
+}
+
+h1{
+  margin:0;
+  font-size:30px;
+}
+
+.subtitle{
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.stage{
+  position:relative;
+  height:240px;
+  margin-top:18px;
+  border-radius:18px;
+  background:linear-gradient(180deg,#fff,#ffe9f2);
+  border:2px dashed #ffd0e3;
+}
+
+button{
+  border:none;
+  padding:14px 22px;
+  border-radius:999px;
+  font-size:17px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+#yesBtn{
+  background:linear-gradient(90deg,#ff7aa2,#ff4f87);
+  color:white;
+  position:absolute;
+  left:28%;
+  top:62%;
+  transform:translate(-50%,-50%);
+}
+
+#noBtn{
+  background:white;
+  color:#ff4f87;
+  border:2px solid #ff9cbc;
+  position:absolute;
+  left:72%;
+  top:62%;
+  transform:translate(-50%,-50%);
+}
+
+.bubble{
+  position:absolute;
+  left:16px;
+  right:16px;
+  top:16px;
+  padding:14px 16px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid #ffd0e3;
+  font-size:15px;
+}
+
+.panel{
+  display:none;
+  margin-top:20px;
+}
+
+.panel.show{display:block}
+
+.letter{
+  background:#fff;
+  border-radius:18px;
+  padding:18px;
+  border:1px solid #ffd0e3;
+  margin-bottom:14px;
+}
+
+.letter h2{
+  margin:0 0 8px;
+  color:#ff4f87;
+}
+
+.letter p{
+  margin:0;
+  line-height:1.6;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.secondary{
+  background:#ffe6ef;
+  color:#ff4f87;
+  border:1px solid #ffb3cc;
+}
+
+.small{
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>Rutu, will you be my Valentine? 💗</h1>
+  <div class="subtitle">My heart already knows the answer 💕</div>
+
+  <div class="stage" id="stage">
+    <div class="bubble" id="bubbleText">
+      Try clicking “No”… but I might stop you with sweet words 😌
+    </div>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="panel" id="panel">
+    <div id="letters"></div>
+    <div class="actions">
+      <button class="secondary" id="moreBtn">Another love note 💌</button>
+      <button class="secondary" id="copyBtn">Copy 💕</button>
+    </div>
+    <div class="small" id="note"></div>
+  </div>
+</div>
+
+<script>
+const TO="Rutu";
+const FROM="Arpit";
+
+const convince=[
+ "Wait… my heart skipped a beat 😳",
+ "What if I promise you warm hugs and honest love 💞",
+ "No is cute, but Yes is magical ✨",
+ "Imagine us smiling together… sounds nice right? 😊",
+ "One Yes = a thousand beautiful moments 💕",
+ "You deserve love that feels safe and exciting 🌸",
+ "My favorite place could be right next to you 💗",
+ "I’ll choose you, every single day 💍"
+];
+let ci=0;
+
+const letters=[
+{
+t:"Soft & Romantic 💗",
+b:`Dear ${TO},\n\nWhen I think of you, my heart feels calm, warm, and quietly happy. Being with you feels like home. If you’ll let me, I’d love to make this Valentine’s Day the beginning of many gentle, beautiful memories together.\n\nWith love,\n${FROM}`
+},
+{
+t:"Deep Feelings 💕",
+b:`My ${TO},\n\nSome people enter our lives and change the way we see the world. You did that to me. Your smile, your presence, the way you exist—it all means more than you know. Will you be my Valentine and let me cherish you the way you deserve?\n\nAlways,\n${FROM}`
+},
+{
+t:"Promise 💍",
+b:`Dear ${TO},\n\nI promise to respect your heart, protect your feelings, and celebrate you—not just today, but whenever I’m lucky enough to be by your side. Saying yes would mean everything to me.\n\nYours truly,\n${FROM}`
+},
+{
+t:"Forever Kind of Love 🌷",
+b:`${TO},\n\nI don’t want perfect moments. I want real ones—with laughter, support, and love that grows deeper with time. If you say yes, I’ll walk with you gently, honestly, and wholeheartedly.\n\nWith all my heart,\n${FROM}`
+},
+{
+t:"Dreamy 💫",
+b:`Hey ${TO},\n\nIf love were a dream, you’d be the part I never want to wake up from. Being your Valentine would be my favorite story to live.\n\nLove,\n${FROM}`
+}
+];
+
+const stage=document.getElementById("stage");
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const bubble=document.getElementById("bubbleText");
+const panel=document.getElementById("panel");
+const lettersDiv=document.getElementById("letters");
+const moreBtn=document.getElementById("moreBtn");
+const copyBtn=document.getElementById("copyBtn");
+const note=document.getElementById("note");
+
+function moveNo(){
+ const s=stage.getBoundingClientRect();
+ const b=noBtn.getBoundingClientRect();
+ const x=Math.random()*(s.width-b.width);
+ const y=Math.random()*(s.height-b.height);
+ noBtn.style.left=x+"px";
+ noBtn.style.top=y+"px";
+ noBtn.style.transform="translate(0,0)";
+ bubble.textContent=convince[ci%convince.length];
+ ci++;
+}
+
+stage.addEventListener("mousemove",e=>{
+ const b=noBtn.getBoundingClientRect();
+ const d=Math.hypot(e.clientX-(b.left+b.width/2),e.clientY-(b.top+b.height/2));
+ if(d<120) moveNo();
+});
+
+noBtn.addEventListener("mouseenter",moveNo);
+stage.addEventListener("touchstart",moveNo,{passive:true});
+
+let li=0;
+function showLetter(){
+ const L=letters[li%letters.length];
+ lettersDiv.innerHTML=`<div class="letter"><h2>${L.t}</h2><p>${L.b.replaceAll("\\n","<br>")}</p></div>`;
+ note.textContent="Tap for another love note 💕";
+}
+
+yesBtn.onclick=()=>{
+ yesBtn.disabled=true;
+ noBtn.disabled=true;
+ panel.classList.add("show");
+ showLetter();
+};
+
+moreBtn.onclick=()=>{
+ li++;
+ showLetter();
+};
+
+copyBtn.onclick=()=>{
+ navigator.clipboard.writeText(letters[li%letters.length].b);
+ bubble.textContent="Copied with love 💖";
+};
+
+window.onload=moveNo;
+</script>
+</body>
+</html>
